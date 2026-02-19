@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Welcome, <span id="customerName"></span></h1>
+
+    <h2>Book a Service</h2>
+    
+        <h3>Available Services</h3>
+        <h4>Service Categories</h4>
+    <select id="serviceList" required>
+    <option value="">Select a Service</option>
+
+    <optgroup label="Shoe Wash">
+        <option value="basic_shoe_wash">Basic Shoe Wash</option>
+        <option value="premium_shoe_wash">Premium Shoe Wash</option>
+        <option value="deep_clean_shoes">Deep Clean & Whitening</option>
+    </optgroup>
+
+    <optgroup label="Salon">
+        <option value="haircut_women">Women Haircut</option>
+        <option value="hair_styling">Hair Styling</option>
+        <option value="hair_coloring">Hair Coloring</option>
+        <option value="braiding">Braiding</option>
+    </optgroup>
+
+    <optgroup label="Laundry">
+        <option value="wash_fold">Wash & Fold</option>
+        <option value="wash_iron">Wash & Iron</option>
+        <option value="dry_cleaning">Dry Cleaning</option>
+    </optgroup>
+
+    <optgroup label="Barbershop">
+        <option value="men_haircut">Men Haircut</option>
+        <option value="beard_trim">Beard Trim</option>
+        <option value="haircut_beard">Haircut + Beard</option>
+    </optgroup>
+
+    <optgroup label="Car Wash">
+        <option value="basic_car_wash">Basic Car Wash</option>
+        <option value="full_car_wash">Full Car Wash</option>
+        <option value="interior_cleaning">Interior Cleaning</option>
+    </optgroup>
+</select>
+
+        
+    <form id="bookingForm"></form>
+        <input type="date" id="bookingDate" required>
+        <input type="time" id="bookingTime" required>
+        <button type="button" onclick="bookService()">Book Now</button>
+
+    </form>
+
+    
+    <div class="card-container" id="serviceCards"></div>
+
+    <!-- ================= CATEGORY FILTER ================= -->
+
+
+    <h3>My Bookings</h3>
+    <table id="myBookings">
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+<script src="js/dashboard-customer.js"></script>
+</body>
+</html>

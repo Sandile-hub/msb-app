@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <nav>
+        <a href="service.html">Book a Service</a> |
+        <a href="history.html">My Bookings</a>
+        <span id="adminNav"></span> |
+        <button id="logoutBtn">Logout</button>
+    </nav>
+
+    <div id="dashboardContent"></div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        const role = localStorage.getItem('role');
+
+        if (!token) {
+            alert('Please login first');
+            window.location.href = 'login.html';
+        }
+
+        const dashboardContent = document.getElementById('dashboardContent');
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        });
+
+        // Show admin link if user is admin
+        if (role === 'admin') {
+            document.getElementById('adminNav').innerHTML = '<a href="#" id="adminDashboardBtn">Admin Dashboard</a>';
+        }
+
+        // Display role-specific message
+        if (role === 'customer') {
+            dashboardContent.innerHTML = '<h2>Welcome Customer! You can book services and track your bookings.</h2>';
+        } else if (role === 'provider') {
+            dashboardContent.innerHTML = '<h2>Welcome Provider! You can manage your services and bookings.</h2>';
+        } else if (role === 'admin') {
+            dashboardContent.innerHTML = '<h2>Welcome Admin! You can manage all businesses and users.</h2>';
+        }
+    </script>
+</body>
+</html>
